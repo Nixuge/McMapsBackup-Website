@@ -23,7 +23,7 @@ export class RewinsideMap extends ServerMap {
     }
 
     getBaseUrl(fileType: FileType): string {
-        let base = "/static/rewinside/";
+        let base = "/static/rewinside-temp/";
         base += fileType + "/";
         base += this.sanitizedMinigame + "/";
         return base;

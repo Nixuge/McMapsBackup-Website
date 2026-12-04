@@ -82,7 +82,7 @@ export function formatMap(serverName: string, map: ServerMap, baseUrl: string = 
         }
     } else if (serverName === "funcraft") {
         if (anyMap.variant) entry.variant = anyMap.variant;
-    } else if (serverName === "epicube" || serverName === "fantabobworld" || serverName === "rewinside" || serverName === "badlion") {
+    } else if (serverName === "epicube-temp" || serverName === "fantabobworld-temp" || serverName === "rewinside-temp" || serverName === "badlion-temp") {
         if (anyMap.isMerged) entry.isMerged = true;
         if (anyMap.replaySources && anyMap.replaySources.length > 0) {
             entry.replaySources = anyMap.replaySources;
@@ -104,10 +104,10 @@ const SERVERS: Array<{ name: string; maps: ServerMap[] }> = [
     { name: "erisium", maps: ERISIUM_MAPS },
     { name: "hive", maps: HIVE_MAPS },
     { name: "lunar", maps: LUNAR_MAPS },
-    { name: "epicube", maps: EPICUBE_MAPS },
-    { name: "fantabobworld", maps: FANTABOBWORLD_MAPS },
-    { name: "rewinside", maps: REWINSIDE_MAPS },
-    { name: "badlion", maps: BADLION_MAPS },
+    { name: "epicube-temp", maps: EPICUBE_MAPS },
+    { name: "fantabobworld-temp", maps: FANTABOBWORLD_MAPS },
+    { name: "rewinside-temp", maps: REWINSIDE_MAPS },
+    { name: "badlion-temp", maps: BADLION_MAPS },
 ];
 
 function parseArgs() {

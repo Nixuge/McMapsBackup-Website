@@ -23,7 +23,7 @@ export class BadlionMap extends ServerMap {
     }
 
     getBaseUrl(fileType: FileType): string {
-        let base = "/static/badlion/";
+        let base = "/static/badlion-temp/";
         base += fileType + "/";
         base += this.sanitizedMinigame + "/";
         return base;
