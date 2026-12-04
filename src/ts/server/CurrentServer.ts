@@ -54,7 +54,7 @@ export const SERVER_METAS: MetaMap = {
     "hive": async () => {const {HiveMeta} = await import("@/ts/servers/hive/HiveMeta"); return HiveMeta},
     "lunar": async () => {const {LunarMeta} = await import("@/ts/servers/lunar/LunarMeta"); return LunarMeta},
     "erisium": async () => {const {ErisiumMeta} = await import("@/ts/servers/erisium/ErisiumMeta"); return ErisiumMeta},
-    "epicube": async () => {const {SoonMetaEpicube} = await import("@/ts/servers/soon/SoonMeta"); return SoonMetaEpicube},
+    "epicube": async () => {const {EpicubeMeta} = await import("@/ts/servers/epicube/EpicubeMeta"); return EpicubeMeta},
     "rewinside": async () => {const {SoonMetaRewinside} = await import("@/ts/servers/soon/SoonMeta"); return SoonMetaRewinside},
     "fantabobworld": async () => {const {SoonMetaFantaBobWorld} = await import("@/ts/servers/soon/SoonMeta"); return SoonMetaFantaBobWorld},
     "badlion": async () => {const {SoonMetaBadlion} = await import("@/ts/servers/soon/SoonMeta"); return SoonMetaBadlion},

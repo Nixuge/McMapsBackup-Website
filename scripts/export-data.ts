@@ -7,6 +7,8 @@ import { WILDYA_MAPS } from "@/ts/servers/wildya/WildyaData";
 import { ERISIUM_MAPS } from "@/ts/servers/erisium/ErisiumData";
 import { HIVE_MAPS } from "@/ts/servers/hive/HiveData";
 import { LUNAR_MAPS } from "@/ts/servers/lunar/LunarData";
+import { EPICUBE_MAPS } from "@/ts/servers/epicube/EpicubeData";
+import { ReplaySource } from "@/ts/servers/epicube/EpicubeMap";
 import { FileType, ServerMap } from "@/ts/server/ServerMap";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -32,6 +34,8 @@ export interface ExportMap {
     nano?: boolean;
     commentaries?: string;
     games?: string[];
+    isMerged?: boolean;
+    replaySources?: ReplaySource[];
 }
 
 export function formatMap(serverName: string, map: ServerMap, baseUrl: string = "https://maps.nixuge.me"): ExportMap {
@@ -75,6 +79,11 @@ export function formatMap(serverName: string, map: ServerMap, baseUrl: string = 
         }
     } else if (serverName === "funcraft") {
         if (anyMap.variant) entry.variant = anyMap.variant;
+    } else if (serverName === "epicube") {
+        if (anyMap.isMerged) entry.isMerged = true;
+        if (anyMap.replaySources && anyMap.replaySources.length > 0) {
+            entry.replaySources = anyMap.replaySources;
+        }
     }
 
     if (anyMap.commentaries && anyMap.commentaries.trim().length > 0) {
@@ -92,6 +101,7 @@ const SERVERS: Array<{ name: string; maps: ServerMap[] }> = [
     { name: "erisium", maps: ERISIUM_MAPS },
     { name: "hive", maps: HIVE_MAPS },
     { name: "lunar", maps: LUNAR_MAPS },
+    { name: "epicube", maps: EPICUBE_MAPS },
 ];
 
 function parseArgs() {
