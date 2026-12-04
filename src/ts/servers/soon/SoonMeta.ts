@@ -10,13 +10,6 @@ export class SoonMetaRewinside implements IServerMeta {
     public elementViewerComponent = defineAsyncComponent(() => import('@/ts/servers/soon/SoonComponent.vue'));
 }
 
-export class SoonMetaFantaBobWorld implements IServerMeta {
-    public subUrl = "fantabobworld";
-    public serverSearcher = SoonSearch;
-    public serverMaps = [];
-    public elementViewerComponent = defineAsyncComponent(() => import('@/ts/servers/soon/SoonComponent.vue'));
-}
-
 export class SoonMetaBadlion implements IServerMeta {
     public subUrl = "badlion";
     public serverSearcher = SoonSearch;

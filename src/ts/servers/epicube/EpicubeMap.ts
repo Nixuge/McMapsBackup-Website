@@ -27,7 +27,7 @@ export class EpicubeMap extends ServerMap {
     }
 
     getBaseUrl(fileType: FileType): string {
-        let base = "/static/epicube/";
+        let base = "/static/epicube-temp/";
         base += fileType + "/";
         base += this.sanitizedMinigame + "/";
         return base;

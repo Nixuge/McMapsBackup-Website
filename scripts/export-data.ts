@@ -8,6 +8,7 @@ import { ERISIUM_MAPS } from "@/ts/servers/erisium/ErisiumData";
 import { HIVE_MAPS } from "@/ts/servers/hive/HiveData";
 import { LUNAR_MAPS } from "@/ts/servers/lunar/LunarData";
 import { EPICUBE_MAPS } from "@/ts/servers/epicube/EpicubeData";
+import { FANTABOBWORLD_MAPS } from "@/ts/servers/fantabobworld/FantaBobWorldData";
 import { ReplaySource } from "@/ts/servers/epicube/EpicubeMap";
 import { FileType, ServerMap } from "@/ts/server/ServerMap";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -79,7 +80,7 @@ export function formatMap(serverName: string, map: ServerMap, baseUrl: string = 
         }
     } else if (serverName === "funcraft") {
         if (anyMap.variant) entry.variant = anyMap.variant;
-    } else if (serverName === "epicube") {
+    } else if (serverName === "epicube" || serverName === "fantabobworld") {
         if (anyMap.isMerged) entry.isMerged = true;
         if (anyMap.replaySources && anyMap.replaySources.length > 0) {
             entry.replaySources = anyMap.replaySources;
@@ -102,6 +103,7 @@ const SERVERS: Array<{ name: string; maps: ServerMap[] }> = [
     { name: "hive", maps: HIVE_MAPS },
     { name: "lunar", maps: LUNAR_MAPS },
     { name: "epicube", maps: EPICUBE_MAPS },
+    { name: "fantabobworld", maps: FANTABOBWORLD_MAPS },
 ];
 
 function parseArgs() {
