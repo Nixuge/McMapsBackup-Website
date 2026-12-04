@@ -1,6 +1,6 @@
 <template>
     <h1>This server's archiving was partially automated.</h1>
-    <h2>While grouping maps together was mostly done manually, the exported data has been generated automatically.</h2>
+    <h2>While grouping maps together was mostly done manually, the exported website data has been generated automatically.</h2>
     <h2>This is not meant to be the archive in its final format, more as a temporary measure as i do not have much free time currently.
         This warning will be removed once the data is in its final format.</h2>
 
