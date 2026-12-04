@@ -1,7 +1,7 @@
 <template>
-    <h1>This server's archiving was partially automated.</h1>
+    <h1>This server's archiving was almost fully automated.</h1>
     <h2>Not only the exported website data but also the grouping of the maps has been generated automatically.</h2>
-    <h2>I am aware of multiple issues in the maps available right now.</h2>
+    <h2>I am aware of multiple issues in the maps groups.</h2>
     <h2>This is not meant to be the archive in its final format, more as a temporary measure as i do not have much free time currently.
         This warning will be removed once the data is in its final format.</h2>
 

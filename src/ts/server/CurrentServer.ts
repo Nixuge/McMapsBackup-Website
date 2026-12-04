@@ -57,7 +57,7 @@ export const SERVER_METAS: MetaMap = {
     "epicube": async () => {const {EpicubeMeta} = await import("@/ts/servers/epicube/EpicubeMeta"); return EpicubeMeta},
     "rewinside": async () => {const {RewinsideMeta} = await import("@/ts/servers/rewinside/RewinsideMeta"); return RewinsideMeta},
     "fantabobworld": async () => {const {FantaBobWorldMeta} = await import("@/ts/servers/fantabobworld/FantaBobWorldMeta"); return FantaBobWorldMeta},
-    "badlion": async () => {const {SoonMetaBadlion} = await import("@/ts/servers/soon/SoonMeta"); return SoonMetaBadlion},
+    "badlion": async () => {const {BadlionMeta} = await import("@/ts/servers/badlion/BadlionMeta"); return BadlionMeta},
     // "wildya": async () => {const {WildyaMeta} = await import("@/ts/servers/wildya/WildyaMeta"); return WildyaMeta},
 }
 
