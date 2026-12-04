@@ -5,13 +5,21 @@ import { serverSubUrl, setServer } from "@/ts/server/CurrentServer";
 import { EmptyServerMap } from "@/ts/server/ServerMap";
 
 export function updateUrl() {
-    let fullUrl = `/${serverSubUrl.value}/${PageManager.getPage()}/`
-    if (currentMap.value.minigame)
-        fullUrl += currentMap.value.minigame + "/";
-    if (currentMap.value.mapName)
-        fullUrl += currentMap.value.mapName;
+    const server = serverSubUrl.value;
+    if (!server)
+        return;
 
-    router.push(fullUrl);
+    const page = String(PageManager.getPage());
+    const minigame = currentMap.value.minigame;
+    const mapname = currentMap.value.mapName;
+
+    if (minigame && mapname) {
+        router.push({ name: "ServerFull", params: { server, page, minigame, mapname } });
+    } else if (minigame) {
+        router.push({ name: "ServerMinigame", params: { server, page, minigame } });
+    } else {
+        router.push({ name: "ServerPage", params: { server, page } });
+    }
 }
 
 export async function parseUrlArgs() {
